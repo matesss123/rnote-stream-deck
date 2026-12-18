@@ -1,10 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { connect } from './host.mjs';
 import { Bridge } from '../src/bridge.ts';
 import { resolve } from 'node:path';
 import { helper } from '../scripts/native.mjs';
 import { asPreferences } from '../src/catalog.ts';
+
+test('cold start accepts a status request but rejects stale work before checking focus', () => {
+  // First execution of a new .NET binary can take several seconds on a
+  // clean Windows runner. Exercise it separately from interactive latency.
+  const requests = [
+    { id: 1, action: 'status' },
+    { id: 2, action: 'inspect', issued: Date.now() - 5000 }
+  ];
+  const output = execFileSync(resolve(helper), [], {
+    input: requests.map(r => JSON.stringify(r)).join('\n') + '\n',
+    encoding: 'utf8', windowsHide: true, timeout: 20000
+  });
+  const replies = output.trim().split(/\r?\n/).map(line => JSON.parse(line));
+  assert.equal(replies.length, 2);
+  assert.equal(replies[0].id, 1);
+  assert.equal(replies[0].ok, true);
+  assert.equal(typeof replies[0].result.calibrated, 'boolean');
+  assert.deepEqual(replies[1], { id: 2, ok: false, error: 'busy' });
+});
 
 test('the compiled helper returns typed preferences and rejects unsupported inputs', async t => {
   const bridge = new Bridge(resolve(helper));
