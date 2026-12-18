@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ws://127.0.0.1:*; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rnote for Stream Deck</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="inspector.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../imgs/category.svg" alt="" width="17" height="17">
+      <strong id="name">Rnote</strong>
+      <div class="langs"><button id="en" lang="en">EN</button><button id="cs" lang="cs">CZ</button></div>
+    </header>
+    <p id="description"></p>
+    <section id="options" hidden>
+      <div id="slots" role="group"></div>
+      <output id="choice"></output>
+      <div class="buttons">
+        <button id="setup" type="button"></button><button id="refresh" type="button"></button>
+      </div>
+    </section>
+    <p id="state" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

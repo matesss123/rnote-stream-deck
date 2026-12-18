@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font: 13px/1.36 "Segoe UI", sans-serif; color: #f0f3f6; --accent: #73ebca }
+body { margin: 0; background: #2d2d2d }
+main { width: min(100%, 430px); margin: 0 auto; padding: 8px 12px 12px }
+header, .langs, .buttons { display: flex; align-items: center; gap: 7px }
+header { padding-bottom: 5px }
+strong { font-size: 15px; flex: 1 }
+p { margin: 0 0 8px; color: #c5c9d0 }
+button { font: inherit; color: #eef0f4; background: #424447; border: 1px solid #5b5e62; border-radius: 6px; padding: 5px 10px; cursor: pointer }
+button:hover { background-color: #56585d }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
+button:disabled { opacity: .65; cursor: default }
+.langs { gap: 0 }
+.langs button { border: 0; border-radius: 4px; background: transparent; padding: 3px 6px; color: #adb4bd; font: 600 11px "Segoe UI" }
+.langs [aria-pressed=true] { background: #45494c; color: var(--accent) }
+#slots { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 5px; padding: 4px 2px }
+#slots.width { grid-template-columns: repeat(3, 1fr) }
+#slots button { position: relative; min-width: 0; padding: 0; height: 36px; border: none; box-shadow: inset 0 0 0 1px #9998 }
+#slots button[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 1px }
+#slots button:hover { filter: brightness(1.16) }
+#slots.color button { background: repeating-conic-gradient(#ccc 0 25%, #f8f8f8 0 50%) 0 0 / 12px 12px }
+.color i { position: absolute; inset: 0; border-radius: inherit; border: 1px solid #8889 }
+.color span { font-size: 11px; position: absolute; right: 2px; bottom: 2px; width: 14px; border-radius: 50%; color: white; background: #141d2aeb }
+.width button { display: flex; align-items: center; padding: 0 10px !important; gap: 8px }
+.width i { flex: 1; background: #d3fff3; border-radius: 9px }
+.width span { font-variant-numeric: tabular-nums }
+output { display: block; font-size: 12px; margin: 3px 0 10px; color: var(--accent) }
+#setup { background: var(--accent); border-color: var(--accent); color: #102620; font-weight: 600; flex: 1 }
+#setup:hover { background: #9ff9dd }
+#state { font-size: 12px; line-height: 1.4; margin: 8px 0 0 }
+#state[data-kind=error] { color: #ffc287 }
+#state[data-kind=ok] { color: var(--accent) }
