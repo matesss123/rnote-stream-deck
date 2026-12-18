@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+*.sdPlugin/
+*.streamDeckPlugin
+*.streamDeckProfile
+*.log
+*.tmp
+*.user
+*.pdb
+.env*
+*.key
+*.pem
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
