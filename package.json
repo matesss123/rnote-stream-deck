@@ -1,6 +1,6 @@
 {
   "name": "rnote-stream-deck",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Rnote whiteboard controls and a 15-key profile for Elgato Stream Deck on Windows",
   "author": "matesss123",
   "license": "MIT",

@@ -38,7 +38,8 @@ namespace RnoteDeck
                 var match = Toolbar.Locate(view, Layout.Read(), Preferences.Read(), req.action == "locate");
                 return new { stroke = match.Stroke, first = match.Colors[0], width = match.Widths[1] };
             }
-            if (req.action == "color" || req.action == "width") Toolbar.Apply(view, req.action, req.slot);
+            if (req.action == "laser") Laser.Apply(view);
+            else if (req.action == "color" || req.action == "width") Toolbar.Apply(view, req.action, req.slot);
             else view.Shortcut(req.action);
             return null;
         }

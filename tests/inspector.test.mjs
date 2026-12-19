@@ -69,6 +69,17 @@ test('Czech color inspector sends the chosen slot, language and setup request', 
   assert.equal(dom.state.textContent, 'Control positions saved.');
 });
 
+test('Laser requires no slot and explains hidden tools in both languages', () => {
+  const { dom, state } = inspect('laser');
+  assert.equal(dom.name.textContent, 'Laser');
+  assert.ok(dom.options.hidden);
+  state({ notice: 'laser-layout' });
+  assert.equal(dom.state.dataset.kind, 'error');
+  assert.match(dom.state.textContent, /magnifier/);
+  dom.cs.onclick();
+  assert.match(dom.state.textContent, /terč pod lupou/);
+});
+
 test('width previews follow live preferences and key settings, other commands have no slots', () => {
   const { dom, state, host } = inspect('width');
   state({ preferences: { ...defaults, widths: [1.5, 6, 12.4] } });

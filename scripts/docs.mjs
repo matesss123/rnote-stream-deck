@@ -42,6 +42,20 @@ for (const [i,code] of layouts.home.entries()) {
 }
 render('rnote-stream-deck',1440,590,cover);
 
+// Show the two presses without relying on labels or on a personal profile.
+let route = box(0,0,1240,374,28,'#101c2c');
+for (const [page, keys] of [layouts.home, layouts.palette].entries()) {
+  for (const [i, code] of keys.entries()) {
+    const x = 36 + page * 660 + i % 5 * 104, y = 39 + Math.floor(i / 5) * 104;
+    const highlight = code === 'palette' || code === 'laser';
+    const edge = code === 'palette' ? '#FFCA7A' : '#FF626A';
+    route += box(x-5,y-5,98,98,18,'#060d18',highlight ? edge : '#344863',highlight ? 5 : 1);
+    route += key(code,x,y,88,100 + 15 * page + i);
+  }
+}
+route += '<path d="M582 187H657M630 160L657 187L630 214" fill="none" stroke="#79F3C8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+render('laser',1240,374,route);
+
 function guide(cs) {
   const pick = (en,cz) => cs ? cz : en;
   let page = box(0,0,1240,635,28,'#edf2f7');

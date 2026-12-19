@@ -12,7 +12,7 @@ import { profile, layouts } from '../scripts/profile.mjs';
 const manifest = JSON.parse(readFileSync(join(plugin, 'manifest.json')));
 test('all commands have a matching key action, original art and a native implementation', () => {
   const sources = ['Window', 'Program'].map(f => readFileSync('native/' + f + '.cs', 'utf8')).join('\n');
-  assert.equal(ids.length, 22);
+  assert.equal(ids.length, 23);
   assert.deepEqual(manifest.Actions.map(a => a.UUID), ids.map(id => pluginId + '.' + id));
   for (const [i, id] of ids.entries()) {
     assert.ok(sources.includes('"' + id + '"'), id);
@@ -42,6 +42,21 @@ test('all palette slots and widths have distinct images, including transparency'
   assert.ok(keyArt('color', 3).includes('fill-opacity="0"'));
   assert.ok(keyArt('width', 3, { ...defaults, widths: [0.1, 7, 42.8] }).includes('42.8'));
   assert.ok(keyArt('color', 1, { ...defaults, colors: ['#CB5244FF'] }).includes('#CB5244'));
+});
+
+test('Laser replaces only the extra Redo in Palette and keeps the home row intact', () => {
+  assert.deepEqual(layouts.home, [
+    'brush', 'eraser', 'select', 'undo', 'redo',
+    'color:1', 'color:5', 'color:6', 'color:9', 'palette',
+    'width:1', 'width:2', 'width:3', 'full-screen', 'more'
+  ]);
+  assert.deepEqual(layouts.palette, [
+    'back', ...Array.from({ length: 9 }, (_, i) => 'color:' + (i + 1)),
+    'width:1', 'width:2', 'width:3', 'undo', 'laser'
+  ]);
+  assert.equal(Object.values(layouts).flat().filter(id => id === 'laser').length, 1);
+  assert.equal(slotFor('laser', undefined), 0);
+  assert.notEqual(keyArt('laser'), keyArt('tools'));
 });
 
 test('profile is portable and deterministic with working back links, slots and full action coverage', () => {

@@ -4,6 +4,7 @@ export const commands = {
   brush: ['Pen', 'Pero', 'Use the current brush style.', 'Použít aktuální styl pera.'],
   eraser: ['Eraser', 'Guma', 'Switch to the eraser.', 'Přepnout na gumu.'],
   select: ['Selection', 'Výběr', 'Select strokes or objects.', 'Vybrat tahy nebo objekty.'],
+  laser: ['Laser', 'Laser', 'Point with a fading red trail. Press Pen to resume writing.', 'Ukazovat dočasnou červenou stopou. K psaní se vraťte tlačítkem Pero.'],
   color: ['Pen color', 'Barva pera', 'Select the pen and a palette swatch.', 'Vybrat pero a políčko palety.'],
   width: ['Stroke width', 'Tloušťka pera', 'Select the pen and a saved width.', 'Vybrat pero a předvolbu tloušťky.'],
   undo: ['Undo', 'Zpět', 'Undo the last edit.', 'Vrátit poslední změnu.'],

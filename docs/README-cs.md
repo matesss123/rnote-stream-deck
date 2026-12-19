@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Stáhnout plugin](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote.streamDeckPlugin) · [Volitelný profil pro 15 tlačítek](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote-15.streamDeckProfile) · [Všechna vydání](https://github.com/matesss123/rnote-stream-deck/releases)
 
-Při psaní na tabuli v [Rnote](https://github.com/flxzt/rnote) můžeš držet stylus v jedné ruce a druhou přepínat nástroje, barvy a tloušťky nebo vracet poslední tahy. Plugin má 22 akcí. Tlačítko barvy i tloušťky nejdřív přepne na pero, i když právě používáš gumu.
+Při psaní na tabuli v [Rnote](https://github.com/flxzt/rnote) můžeš držet stylus v jedné ruce a druhou zapínat laser, přepínat nástroje, barvy a tloušťky nebo vracet poslední tahy. Plugin má 23 akcí. Tlačítko barvy i tloušťky nejdřív přepne na pero, i když právě používáš laser nebo gumu.
 
 ![Hlavní stránka profilu Rnote 15 s nástroji, barvami, tloušťkami a dvěma složkami](rnote-stream-deck.png)
 
@@ -13,6 +13,16 @@ Potřebuješ **Windows 10 nebo 11 x64**, .NET Framework 4.8, [Stream Deck 7.1 ne
 1. Spusť aplikaci Stream Deck. Stáhni [Rnote.streamDeckPlugin](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote.streamDeckPlugin), otevři ho dvojklikem a potvrď instalaci. Jde o komunitní vydání bez digitálního podpisu. Oba soubory si můžeš ověřit pomocí [kontrolních součtů SHA-256](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/SHA256SUMS.txt).
 2. Pro Stream Deck s rozložením 5 × 3 stáhni [Rnote-15.streamDeckProfile](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote-15.streamDeckProfile). Dvojklikem ho přidej jako samostatný profil **Rnote 15**. Na jiných modelech stačí přetáhnout jednotlivé akce z kategorie **Rnote** do vlastního profilu.
 3. Vyber profil, přepni se do dokumentu v Rnote a vyzkoušej pero a gumu. Pokud je v popředí jiná aplikace, tlačítko zobrazí varování a plugin do ní nepošle zkratku.
+
+## Laserové ukazovátko
+
+Vpravo v prostřední řadě otevři **Paletu**. Stiskni **Laser**, červený terč vpravo dole, a táhni perem nebo myší po tabuli. Červená stopa v Rnote sama zmizí. K psaní se vrať výběrem barvy nebo tloušťky přímo v Paletě, případně tlačítkem **Pero** na hlavní stránce.
+
+![Na hlavní stránce otevři žlutou paletu a potom stiskni červený terč vpravo dole.](laser.png)
+
+**Aktualizace z verze 1.0** — Po instalaci nové verze pluginu přetáhni v editoru Stream Decku akci **Rnote → Laser** na druhé tlačítko **Znovu** ve složce Paleta. Na hlavní stránce tlačítko Znovu zůstává. Vlastní rozložení i kalibraci můžeš zachovat bez dalšího importu profilu.
+
+Laser funguje bez kalibrace pera. Otevře [panel Nástroje v Rnote](https://github.com/flxzt/rnote/blob/v0.14.2/crates/rnote-ui/data/ui/penssidebar/toolspage.ui), v paměti zkontroluje ikony a klikne na terč pod lupou. Panel proto nech viditelný a vypni režim soustředění. Když je panel skrytý nebo se nepodaří potvrdit výběr terče, tlačítko zobrazí varování. Rnote už v tu chvíli může být přepnuté na Nástroje.
 
 ## První nastavení pera
 
@@ -35,7 +45,7 @@ Vyzkoušej přepnutí z gumy na barvu a nakresli čáru. Změň tloušťku a nak
 | Prostřední | Barva 1 | Barva 5 | Barva 6 | Barva 9 | Složka Paleta |
 | Dolní | Tloušťka 1 | Tloušťka 2 | Tloušťka 3 | Celá obrazovka | Složka Další |
 
-- **Paleta** obsahuje všech devět barev, tři tloušťky, Zpět a Znovu.
+- **Paleta** obsahuje všech devět barev, tři tloušťky, Zpět a laserové ukazovátko.
 - **Další** obsahuje tvary, text, pomocné nástroje, přidání stránky, oddálení, zobrazení na 100 %, přiblížení, kopírování, vložení, novou kartu, otevření, uložení, uložení jako a import. Přidání stránky funguje v dokumentu s pevnou velikostí stránek.
 - Šipka vlevo nahoře tě z obou složek vrátí domů. Profil můžeš přepínat ručně nebo ho v aplikaci Stream Deck přiřadit k Rnote.
 

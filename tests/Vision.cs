@@ -80,8 +80,61 @@ namespace RnoteDeck
             catch (Refusal reason) { Check(reason.Message == "layout", "invalid setup"); }
         }
 
+        // A geometric test pattern, independent of the installed Rnote theme.
+        // Keep the entire sequence in a narrow strip at a non-zero window offset.
+        static Pixels Tools(int k, bool dark, bool selected, bool arrows, bool target, bool duplicate)
+        {
+            using (var bitmap = new Bitmap(92 * k, 470 * k))
+            using (var g = Graphics.FromImage(bitmap))
+            {
+                var ink = dark ? Brushes.White : Brushes.Black;
+                var button = dark ? Brushes.DimGray : Brushes.Gainsboro;
+                g.Clear(dark ? Color.FromArgb(42, 44, 49) : Color.WhiteSmoke);
+                g.ScaleTransform(k, k);
+                foreach (int y in duplicate ? new [] { 200, 411 } : new [] { 200 })
+                {
+                    if (selected) g.FillRectangle(button, 30, y - 17, 42, 34);
+                    g.FillRectangle(ink, 46, y - 141 - 5, 11, 11);
+                    if (arrows)
+                    {
+                        g.FillRectangle(ink, 43, y - 94 - 1, 16, 2);
+                        g.FillRectangle(ink, 50, y - 94 - 8, 2, 16);
+                    }
+                    g.FillRectangle(ink, 46, y - 47 - 5, 10, 10);
+                    if (!target) continue;
+                    for (int dy = -9 * k; dy < 9 * k; dy++)
+                    for (int dx = -9 * k; dx < 9 * k; dx++)
+                    {
+                        double r = Math.Sqrt(Math.Pow(dx + .5, 2) + Math.Pow(dy + .5, 2)) / k;
+                        if (r <= 1.1 || (r >= 1.8 && r <= 3.2) || (r >= 6 && r <= 8))
+                            bitmap.SetPixel(51 * k + dx, y * k + dy, dark ? Color.White : Color.Black);
+                    }
+                }
+                return new Pixels(bitmap, new Point(400, 62));
+            }
+        }
+
+        static void CheckLaser()
+        {
+            foreach (int k in new [] { 1, 2 })
+            foreach (bool dark in new [] { false, true })
+            foreach (bool selected in new [] { false, true })
+            {
+                var pixels = Tools(k, dark, selected, true, true, false);
+                var center = new Point(400 + k * 51, 62 + k * 200);
+                var match = Laser.Find(pixels, k);
+                Check(match.HasValue && Math.Abs(match.Value.X - center.X) <= 1 &&
+                    Math.Abs(match.Value.Y - center.Y) <= 1, "laser position");
+                Check(Laser.Highlighted(pixels, center, k) == selected, "laser highlight");
+            }
+            Check(!Laser.Find(Tools(1, false, false, false, true, false), 1).HasValue, "isolated target");
+            Check(!Laser.Find(Tools(1, false, true, true, false, false), 1).HasValue, "covered laser");
+            Check(!Laser.Find(Tools(1, true, false, true, true, true), 1).HasValue, "ambiguous targets");
+        }
+
         public static void Main()
         {
+            CheckLaser();
             foreach (int k in new [] { 1, 2 })
             foreach (bool dark in new [] { false, true })
             foreach (int x in new [] { 51, 599 }) Match(k, dark, x);

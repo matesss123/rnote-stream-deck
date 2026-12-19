@@ -1,7 +1,7 @@
 import { WebSocketServer } from 'ws';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { plugin, uuid } from '../scripts/native.mjs';
 
@@ -14,7 +14,7 @@ export async function connect() {
   copyFileSync(plugin + '/manifest.json', cwd + '/manifest.json');
   const info = {
     application: { font: 'Segoe UI', language: 'en', platform: 'windows', platformVersion: '10.0', version: '8.0.0.0' },
-    colors: {}, devicePixelRatio: 1, plugin: { uuid, version: '1.0.0.0' },
+    colors: {}, devicePixelRatio: 1, plugin: { uuid, version: JSON.parse(readFileSync(plugin + '/manifest.json')).Version },
     devices: [{ id: 'test', name: 'Test device', type: 0, size: { rows: 3, columns: 5 } }]
   };
   const messages = [];

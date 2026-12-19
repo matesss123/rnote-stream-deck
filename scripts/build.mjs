@@ -19,7 +19,7 @@ compileNative();
 const manifest = {
   $schema: 'https://schemas.elgato.com/streamdeck/plugins/manifest.json',
   UUID: uuid, Name: 'Rnote', Version: version, Author: pkg.author,
-  Description: 'Switch Rnote drawing tools, pen colors and widths. Edit, zoom and save the active document on Windows.',
+  Description: 'Use the Rnote laser pointer, drawing tools, colors and widths. Edit, zoom and save the active document on Windows.',
   URL: 'https://github.com/matesss123/rnote-stream-deck',
   Category: 'Rnote', CategoryIcon: 'imgs/category', Icon: 'imgs/plugin',
   SDKVersion: 3, Software: { MinimumVersion: '7.1' },

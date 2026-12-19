@@ -72,6 +72,7 @@ function render() {
     dialog: t('Close the open dialog in Rnote.', 'Zavřete otevřené dialogové okno v Rnote.'),
     busy: t('Release the mouse and modifier keys, then try again.', 'Uvolněte myš a pomocné klávesy a zkuste to znovu.'),
     covered: t('Uncover both toolbars in Rnote.', 'Odkryjte oba panely v Rnote.'),
+    'laser-layout': t('Show the Rnote tools panel, exit focus mode and uncover the target below the magnifier.', 'Zobrazte panel nástrojů v Rnote, vypněte režim soustředění a odkryjte terč pod lupou.'),
     invalid: t('Choose a valid preset.', 'Vyberte platnou předvolbu.'),
     layout: t('Show the color and pen panels. Exit focus mode, then run setup.', 'Zobrazte paletu a panel pera. Vypněte režim soustředění a nastavte polohy.'),
     input: t('Run both apps as a normal user.', 'Spusťte obě aplikace bez práv správce.'),

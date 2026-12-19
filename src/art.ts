@@ -4,7 +4,7 @@ import { defaults } from './catalog.ts';
 type Glyph = Command | 'palette' | 'more' | 'back' | 'brand';
 const mint = '#79F3C8', blue = '#89C9FF', gold = '#FFCA7A', lilac = '#CDB4FF', white = '#F2F7FC';
 const colors: Partial<Record<Glyph,string>> = {
-  brush: mint, eraser: '#FF9CA8', select: gold, shapes: lilac, text: blue,
+  brush: mint, eraser: '#FF9CA8', select: gold, laser: '#FF626A', shapes: lilac, text: blue,
   undo: blue, redo: blue, save: mint, 'save-as': mint, 'new-tab': mint,
   'add-page': mint, 'full-screen': lilac, 'zoom-in': blue, 'zoom-out': blue,
   'zoom-reset': blue, copy: gold, paste: gold, palette: gold, more: mint, brand: mint
@@ -16,6 +16,7 @@ const glyphs: Record<Glyph, string> = {
   brush: '<path d="M8 35 11 25 31 5Q34 2 37 5L42 10Q45 13 42 16L22 36 11 39Q7 40 8 35Z M27 9 38 20 M11 25 22 36"/><path d="M25 43H43" stroke-width="3"/>',
   eraser: '<path d="M4 28 25 6Q28 3 31 6L42 17Q45 20 42 23L24 42H16L4 33Q2 31 4 28Z M13 19 30 36 M23 42H44"/>',
   select: '<path d="M17 7C6 7 3 16 6 24S21 35 32 30 45 14 35 9" stroke-dasharray="4.5 6"/><path d="M16 33Q17 44 24 44T30 38C28 33 20 31 16 35L8 42 M23 6H27"/>',
+  laser: '<circle cx="24" cy="24" r="15" stroke-width="3"/><path d="M24 3V12 M24 36V45 M3 24H12 M36 24H45"/><circle cx="24" cy="24" r="4.6" stroke-width="4.6" fill="#fff"/>',
   color: '<path d="M24 4C20 11 9 21 9 29A15 15 0 0 0 39 29C39 21 28 11 24 4Z M16 29Q16 35 22 36"/>',
   width: '<path d="M6 9H42" stroke-width="2"/><path d="M6 23H42" stroke-width="5"/><path d="M8 38H40" stroke-width="10"/>',
   shapes: '<path d="M7 25 18 5 30 25Z"/><circle cx="32" cy="31" r="11"/>',

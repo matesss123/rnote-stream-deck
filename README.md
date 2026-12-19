@@ -2,7 +2,7 @@
 
 [Český návod](docs/README-cs.md) · [Download the plugin](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote.streamDeckPlugin) · [Optional 15-key profile](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote-15.streamDeckProfile) · [Releases](https://github.com/matesss123/rnote-stream-deck/releases)
 
-Keep the pen on your tablet and use your other hand to switch tools, pick a color, change stroke width or undo a mark in [Rnote](https://github.com/flxzt/rnote). The plugin has 22 actions. Each color or width key switches back to the pen first, even from the eraser.
+Keep the pen on your tablet and use your other hand to switch tools, point with the laser, pick a color, change stroke width or undo a mark in [Rnote](https://github.com/flxzt/rnote). The plugin has 23 actions. Each color or width key switches back to the pen first, even from the laser or eraser.
 
 ![Rnote for Stream Deck on Windows. The 15-key layout includes tools, undo, redo, four swatches, three stroke widths, full screen and two folders.](docs/rnote-stream-deck.png)
 
@@ -13,6 +13,16 @@ You'll need **Windows 10 or 11 x64**, .NET Framework 4.8, [Stream Deck 7.1 or la
 1. Open Stream Deck. Download and double-click [Rnote.streamDeckPlugin](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote.streamDeckPlugin), then confirm installation. This is an unsigned community release. [SHA-256 checksums](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/SHA256SUMS.txt) are available for both downloads.
 2. On a 5 × 3 Stream Deck, double-click [Rnote-15.streamDeckProfile](https://github.com/matesss123/rnote-stream-deck/releases/latest/download/Rnote-15.streamDeckProfile) and import **Rnote 15** as a separate profile. On other layouts, drag individual actions from **Rnote** onto keys in any profile.
 3. Select your profile, bring an Rnote document to the front and try **Pen** and **Eraser**. The plugin leaves the active app in place. Pressing a command in another app shows a warning on the key.
+
+## Use the laser pointer
+
+Open **Palette** on the right of the middle row. Press **Laser**, the red target at the bottom right, and drag the pen or mouse on the canvas. Rnote's red trail fades on its own. Select any width or color to resume writing, or return to the main page and press **Pen**.
+
+![Open the gold Palette folder on the main page, then press the red target at the bottom right.](docs/laser.png)
+
+**Upgrading from 1.0** — Install the new plugin, then drag **Rnote → Laser** onto the extra **Redo** key in the Palette folder of your existing profile. The main page keeps its Redo button. You can keep your custom keys and pen calibration without reimporting the profile.
+
+Laser requires a visible, unobstructed tools panel. It opens [Rnote's Tools group](https://github.com/flxzt/rnote/blob/v0.14.2/crates/rnote-ui/data/ui/penssidebar/toolspage.ui), checks the icons in memory and clicks the target below the magnifier. It works without pen calibration. If the panel is hidden or the target cannot be confirmed, the key shows a warning. Rnote may already have switched to Tools.
 
 ## Set up the pen
 
@@ -35,7 +45,7 @@ Try switching from the eraser to a color, then draw a short line. Pick a width a
 | Middle | Color 1 | Color 5 | Color 6 | Color 9 | Palette folder |
 | Bottom | Width 1 | Width 2 | Width 3 | Full screen | More folder |
 
-- **Palette** has all nine swatches, all three widths, undo and redo.
+- **Palette** has all nine swatches, all three widths, undo and the laser pointer.
 - **More** has shapes, text, tools, add page, zoom out, zoom 100%, zoom in, copy, paste, new tab, open, save, save as and import. Add page works with fixed-size pages.
 - The upper-left arrow in either folder returns to the main page. The profile is optional. Switch it manually or use Stream Deck's app-specific profile settings.
 
